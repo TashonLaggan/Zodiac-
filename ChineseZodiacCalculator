@@ -1,0 +1,100 @@
+import java.util.Scanner;
+
+public class ChineseZodiacCalculator {
+
+    // Arrays storing the zodiac animals and their descriptions in 12-year cycle order (starting from Rat, year 1900 baseline)
+    private static final String[] ANIMALS = {
+        "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", 
+        "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"
+    };
+
+    private static final String[] DESCRIPTIONS = {
+        "Rat (1900, 1912, 1924, 1936, 1948, 1960, 1972, 1984, 1996, 2008, 2020)\n" +
+        "Traits: Quick-witted, resourceful, versatile, and kind. Rats have great acute intelligence and rich imaginations, though they can sometimes be overly cautious.",
+        
+        "Ox (1901, 1913, 1925, 1937, 1949, 1961, 1973, 1985, 1997, 2009, 2021)\n" +
+        "Traits: Diligent, dependable, strong, and determined. Oxen value honesty and hard work, often acting as steadfast pillars of strength for those around them.",
+        
+        "Tiger (1902, 1914, 1926, 1938, 1950, 1962, 1974, 1986, 1998, 2010, 2022)\n" +
+        "Traits: Brave, confident, competitive, and unpredictable. Tigers are natural born leaders who love a challenge and possess a magnetic, charismatic personality.",
+        
+        "Rabbit (1903, 1915, 1927, 1939, 1951, 1963, 1975, 1987, 1999, 2011, 2023)\n" +
+        "Traits: Quiet, elegant, kind, and responsible. Rabbits are peace-loving and diplomatic, possessing a refined taste and a deeply empathetic nature.",
+        
+        "Dragon (1904, 1916, 1928, 1940, 1952, 1964, 1976, 1988, 2000, 2012, 2024)\n" +
+        "Traits: Confident, intelligent, enthusiastic, and powerful. Dragons are natural trailblazers who are not afraid of risks and strive for perfection in everything they do.",
+        
+        "Snake (1905, 1917, 1929, 1941, 1953, 1965, 1977, 1989, 2001, 2013, 2025)\n" +
+        "Traits: Enigmatic, intelligent, wise, and intuitive. Snakes prefer to act behind the scenes and are deep thinkers with a sophisticated view of the world.",
+        
+        "Horse (1906, 1918, 1930, 1942, 1954, 1966, 1978, 1990, 2002, 2014, 2026)\n" +
+        "Traits: Animated, active, energetic, and freedom-loving. Horses thrive in social environments, bringing boundless optimism and a love for adventure wherever they go.",
+        
+        "Goat (1907, 1919, 1931, 1943, 1955, 1967, 1979, 1991, 2003, 2015, 2027)\n" +
+        "Traits: Calm, gentle, sympathetic, and creative. Goats are artistic souls who prefer tranquil environments and value deep emotional connections.",
+        
+        "Monkey (1908, 1920, 1932, 1944, 1956, 1968, 1980, 1992, 2004, 2016, 2028)\n" +
+        "Traits: Sharp, smart, curious, and mischievous. Monkeys are master problem solvers with a great sense of humor and a knack for innovation.",
+        
+        "Rooster (1909, 1921, 1933, 1945, 1957, 1969, 1981, 1993, 2005, 2017, 2029)\n" +
+        "Traits: Observant, hardworking, courageous, and talented. Roosters are extremely organized, punctual, and take great pride in their appearance and accomplishments.",
+        
+        "Dog (1910, 1922, 1934, 1946, 1958, 1970, 1982, 1994, 2006, 2018, 2030)\n" +
+        "Traits: Loyal, honest, prudent, and reliable. Dogs are fiercely protective of their loved ones and possess a strong sense of justice and duty.",
+        
+        "Pig (1911, 1923, 1935, 1947, 1959, 1971, 1983, 1995, 2007, 2019, 2031)\n" +
+        "Traits: Compassionate, generous, diligent, and sincere. Pigs have a wonderful capacity for enjoyment and are known for their warm hearts and peaceful demeanor."
+    };
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("=== Chinese Zodiac Finder ===");
+        System.out.print("Enter your birthday (format D/M/Y, e.g., 15/08/1995): ");
+        String input = scanner.nextLine().trim();
+
+        try {
+            // Split the input string by '/'
+            String[] parts = input.split("/");
+            if (parts.length != 3) {
+                System.out.println("Invalid format! Please use D/M/Y (e.g., 15/08/1995).");
+                return;
+            }
+
+            int day = Integer.parseInt(parts[0].trim());
+            int month = Integer.parseInt(parts[1].trim());
+            int year = Integer.parseInt(parts[2].trim());
+
+            // Basic validation for day and month bounds
+            if (month < 1 || month > 12 || day < 1 || day > 31) {
+                System.out.println("Please enter a valid day and month.");
+                return;
+            }
+
+            // Note: The Chinese Zodiac is traditionally calculated based on the Lunar New Year 
+            // (typically falling between late January and mid-February). 
+            // For simplicity and standard Western calendar year mapping, we use the year input directly.
+            // (If born in January or February, you may want to double-check exact Lunar calendar cutoffs).
+            
+            // 1900 was the Year of the Rat (index 0)
+            // The zodiac operates on a 12-year repeating cycle.
+            int zodiacIndex = (year - 1900) % 12;
+            
+            // Handle negative modulus if someone enters a year before 1900
+            if (zodiacIndex < 0) {
+                zodiacIndex += 12;
+            }
+
+            System.out.println("\n----------------------------------------");
+            System.out.println("Birthday Received: " + day + "/" + month + "/" + year);
+            System.out.println("Your Chinese Zodiac Animal is: **" + ANIMALS[zodiacIndex] + "**");
+            System.out.println("----------------------------------------");
+            System.out.println("Meaning & Traits:\n" + DESCRIPTIONS[zodiacIndex]);
+
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input! Please make sure to enter numbers for day, month, and year.");
+        } finally {
+            scanner.close();
+        }
+    }
+}
