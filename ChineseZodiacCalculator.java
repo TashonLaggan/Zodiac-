@@ -46,6 +46,36 @@ public class ChineseZodiacCalculator {
         "Traits: Compassionate, generous, diligent, and sincere. Pigs have a wonderful capacity for enjoyment and are known for their warm hearts and peaceful demeanor."
     };
 
+    // Arrays storing additional Chinese traditions
+    private static final String[] TRADITION_TITLES = {
+        "Chinese New Year (Spring Festival)",
+        "The Five Elements (Wu Xing)",
+        "Mid-Autumn Festival (Mooncake Festival)",
+        "Dragon Boat Festival (Duanwu Festival)",
+        "Traditional Tea Culture (Gongfu Tea)",
+        "Chinese Calligraphy & Painting"
+    };
+
+    private static final String[] TRADITION_DETAILS = {
+        "Chinese New Year (Spring Festival):\n" +
+        "Celebrated on the first new moon of the lunar calendar, this 15-day festival centers on family reunions, honoring ancestors, and welcoming good fortune. Key customs include hanging red lanterns, setting off firecrackers, lion and dragon dances, and gifting red envelopes (Hongbao) containing money to symbolize luck and prosperity.",
+
+        "The Five Elements (Wu Xing):\n" +
+        "Alongside the 12 zodiac animals, traditional Chinese astrology pairs each year with one of five elements: Wood, Fire, Earth, Metal, or Water. This creates a 60-year cycle. The elements represent dynamic forces of nature and are believed to further shape a person's temperament, compatibility, and fortune.",
+
+        "Mid-Autumn Festival (Mooncake Festival):\n" +
+        "Held on the 15th day of the 8th lunar month under the brightest full moon of the year, this harvest celebration symbolizes family unity and gratitude. Families gather to admire the full moon, light decorative lanterns, and share round pastries called mooncakes filled with lotus seed paste, red bean, or salted egg yolks.",
+
+        "Dragon Boat Festival (Duanwu Festival):\n" +
+        "Observed on the 5th day of the 5th lunar month, this festival commemorates the ancient poet and patriot Qu Yuan. Traditions include thrilling races in long, intricately carved dragon-shaped canoes synchronized to drumbeats, and eating Zongzi—sticky rice dumplings wrapped in bamboo leaves.",
+
+        "Traditional Tea Culture (Gongfu Tea):\n" +
+        "Tea holds a central place in Chinese hospitality, medicine, and philosophy. The Gongfu tea ceremony emphasizes mindfulness, water temperature, and precision brewing using clay teapots. Offering tea to elders or guests is a foundational gesture of respect, gratitude, and apology.",
+
+        "Chinese Calligraphy & Painting:\n" +
+        "Regarded as one of the highest forms of visual art in China, calligraphy (Shufa) uses a bamboo brush, ink stick, inkstone, and Xuan paper—known together as the 'Four Treasures of the Study.' Brushstrokes are valued not just for legibility, but for expressing the artist's inner spirit, rhythm, and balance."
+    };
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -71,11 +101,6 @@ public class ChineseZodiacCalculator {
                 return;
             }
 
-            // Note: The Chinese Zodiac is traditionally calculated based on the Lunar New Year 
-            // (typically falling between late January and mid-February). 
-            // For simplicity and standard Western calendar year mapping, we use the year input directly.
-            // (If born in January or February, you may want to double-check exact Lunar calendar cutoffs).
-            
             // 1900 was the Year of the Rat (index 0)
             // The zodiac operates on a 12-year repeating cycle.
             int zodiacIndex = (year - 1900) % 12;
@@ -91,10 +116,57 @@ public class ChineseZodiacCalculator {
             System.out.println("----------------------------------------");
             System.out.println("Meaning & Traits:\n" + DESCRIPTIONS[zodiacIndex]);
 
+            // Launch the new Chinese traditions explorer
+            exploreChineseTraditions(scanner);
+
         } catch (NumberFormatException e) {
             System.out.println("Invalid input! Please make sure to enter numbers for day, month, and year.");
         } finally {
             scanner.close();
+        }
+    }
+
+    /**
+     * Interactive menu allowing users to learn about other Chinese traditions.
+     */
+    private static void exploreChineseTraditions(Scanner scanner) {
+        while (true) {
+            System.out.println("\n========================================");
+            System.out.println("Explore More Chinese Traditions:");
+            for (int i = 0; i < TRADITION_TITLES.length; i++) {
+                System.out.println((i + 1) + ". " + TRADITION_TITLES[i]);
+            }
+            System.out.println((TRADITION_TITLES.length + 1) + ". View All Traditions");
+            System.out.println("0. Exit");
+            System.out.print("Select an option (0-" + (TRADITION_TITLES.length + 1) + "): ");
+
+            String choiceInput = scanner.nextLine().trim();
+
+            try {
+                int choice = Integer.parseInt(choiceInput);
+
+                if (choice == 0) {
+                    System.out.println("Thank you for exploring Chinese Zodiac & Traditions. Goodbye!");
+                    break;
+                } else if (choice >= 1 && choice <= TRADITION_TITLES.length) {
+                    System.out.println("\n----------------------------------------");
+                    System.out.println(TRADITION_DETAILS[choice - 1]);
+                    System.out.println("----------------------------------------");
+                } else if (choice == TRADITION_TITLES.length + 1) {
+                    System.out.println("\n----------------------------------------");
+                    for (int i = 0; i < TRADITION_DETAILS.length; i++) {
+                        System.out.println(TRADITION_DETAILS[i]);
+                        if (i < TRADITION_DETAILS.length - 1) {
+                            System.out.println("\n---");
+                        }
+                    }
+                    System.out.println("----------------------------------------");
+                } else {
+                    System.out.println("Please enter a valid number from the menu.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input! Please enter a number.");
+            }
         }
     }
 }
