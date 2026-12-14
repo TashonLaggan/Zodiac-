@@ -1,3 +1,5 @@
+import java.time.DateTimeException;
+import java.time.LocalDate;
 import java.util.Scanner;
 
 public class ChineseZodiacCalculator {
@@ -80,50 +82,56 @@ public class ChineseZodiacCalculator {
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("=== Chinese Zodiac Finder ===");
-        System.out.print("Enter your birthday (format D/M/Y, e.g., 15/08/1995): ");
-        String input = scanner.nextLine().trim();
 
-        try {
-            // Split the input string by '/'
-            String[] parts = input.split("/");
-            if (parts.length != 3) {
-                System.out.println("Invalid format! Please use D/M/Y (e.g., 15/08/1995).");
-                return;
+        int day = 0;
+        int month = 0;
+        int year = 0;
+        boolean validBirthday = false;
+
+        while (!validBirthday) {
+            System.out.print("Enter your birthday (format D/M/Y, e.g., 15/08/1995): ");
+            String input = scanner.nextLine().trim();
+
+            try {
+                // Split the input string by '/'
+                String[] parts = input.split("/");
+                if (parts.length != 3) {
+                    System.out.println("invaild");
+                    continue;
+                }
+
+                day = Integer.parseInt(parts[0].trim());
+                month = Integer.parseInt(parts[1].trim());
+                year = Integer.parseInt(parts[2].trim());
+
+                // Validates calendar rules (e.g., rejects Feb 30, Apr 31, or Feb 29 on non-leap years)
+                LocalDate.of(year, month, day);
+                validBirthday = true;
+
+            } catch (NumberFormatException | DateTimeException e) {
+                System.out.println("invaild");
             }
-
-            int day = Integer.parseInt(parts[0].trim());
-            int month = Integer.parseInt(parts[1].trim());
-            int year = Integer.parseInt(parts[2].trim());
-
-            // Basic validation for day and month bounds
-            if (month < 1 || month > 12 || day < 1 || day > 31) {
-                System.out.println("Please enter a valid day and month.");
-                return;
-            }
-
-            // 1900 was the Year of the Rat (index 0)
-            // The zodiac operates on a 12-year repeating cycle.
-            int zodiacIndex = (year - 1900) % 12;
-            
-            // Handle negative modulus if someone enters a year before 1900
-            if (zodiacIndex < 0) {
-                zodiacIndex += 12;
-            }
-
-            System.out.println("\n----------------------------------------");
-            System.out.println("Birthday Received: " + day + "/" + month + "/" + year);
-            System.out.println("Your Chinese Zodiac Animal is: **" + ANIMALS[zodiacIndex] + "**");
-            System.out.println("----------------------------------------");
-            System.out.println("Meaning & Traits:\n" + DESCRIPTIONS[zodiacIndex]);
-
-            // Launch the new Chinese traditions explorer
-            exploreChineseTraditions(scanner);
-
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid input! Please make sure to enter numbers for day, month, and year.");
-        } finally {
-            scanner.close();
         }
+
+        // 1900 was the Year of the Rat (index 0)
+        // The zodiac operates on a 12-year repeating cycle.
+        int zodiacIndex = (year - 1900) % 12;
+
+        // Handle negative modulus if someone enters a year before 1900
+        if (zodiacIndex < 0) {
+            zodiacIndex += 12;
+        }
+
+        System.out.println("\n----------------------------------------");
+        System.out.println("Birthday Received: " + day + "/" + month + "/" + year);
+        System.out.println("Your Chinese Zodiac Animal is: **" + ANIMALS[zodiacIndex] + "**");
+        System.out.println("----------------------------------------");
+        System.out.println("Meaning & Traits:\n" + DESCRIPTIONS[zodiacIndex]);
+
+        // Launch the new Chinese traditions explorer
+        exploreChineseTraditions(scanner);
+
+        scanner.close();
     }
 
     /**
